@@ -7,9 +7,10 @@ export class WorkplacePureOAuth2Api implements ICredentialType {
 
 	extends = ['oAuth2Api'];
 
+	documentationUrl = 'https://workplacepure.com';
+
 	displayName = 'Workplace Pure OAuth2 API';
 
-	documentationUrl = 'https://github.com/alemo/n8n-nodes-workplace-pure';
 
 	properties: INodeProperties[] = [
 		{

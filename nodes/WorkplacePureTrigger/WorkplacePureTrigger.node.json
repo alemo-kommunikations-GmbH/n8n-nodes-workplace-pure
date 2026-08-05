@@ -1,13 +1,15 @@
 {
-	"node": "n8n-nodes-workplace-pure.workplacePureTrigger",
-	"nodeVersion": "1.0",
-	"codexVersion": "1.0",
-	"categories": ["Utility"],
-	"resources": {
-		"primaryDocumentation": [
-			{
-				"url": "https://github.com/alemo/n8n-nodes-workplace-pure"
-			}
-		]
-	}
+ "node": "n8n-nodes-workplace-pure.workplacePureTrigger",
+ "nodeVersion": "1.0",
+ "codexVersion": "1.0",
+ "categories": [
+  "Utility"
+ ],
+ "resources": {
+  "primaryDocumentation": [
+   {
+    "url": "https://workplacepure.com"
+   }
+  ]
+ }
 }

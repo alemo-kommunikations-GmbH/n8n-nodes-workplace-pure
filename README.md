@@ -1,6 +1,6 @@
 # n8n-nodes-workplace-pure
 
-This is an n8n community node. It lets you use [Workplace Pure](https://www.workplace-pure.com)
+This is an n8n community node. It lets you use [Workplace Pure](https://workplacepure.com)
 in your n8n workflows.
 
 Workplace Pure is Konica Minolta's cloud platform for scanning, printing and
@@ -124,6 +124,12 @@ Use *Download File* with the `url` of an attachment; the bytes arrive in a binar
 property. For several files, split `attachments` into one item each first (n8n's
 **Split Out** node), then download.
 
+To act on all of a job's files together, add n8n's **Aggregate** node after the
+download (*All Item Data*, with *Include Binaries* switched on). It hands back a
+single item whose binaries are `data`, `data_1`, `data_2`, …, so your next step runs
+once per job instead of once per file. The example workflow in the connector's setup
+package is wired that way.
+
 The link carries its own credential in its `hash` parameter, so *Download File*
 sends no authorization of its own. The link is short-lived — download it in the
 same run rather than storing it for later.
@@ -140,7 +146,7 @@ shows the exact shape.
 ## Resources
 
 * [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-* [Workplace Pure](https://www.workplace-pure.com)
+* [Workplace Pure](https://workplacepure.com)
 
 ## Licence
 
