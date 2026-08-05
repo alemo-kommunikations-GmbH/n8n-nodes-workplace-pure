@@ -1,0 +1,8 @@
+dist
+node_modules
+
+# Negated: the monorepo excludes lockfiles and package.json repo-wide via
+# .git/info/exclude, but `npm ci` in CI needs both tracked here.
+!package-lock.json
+
+!package.json
