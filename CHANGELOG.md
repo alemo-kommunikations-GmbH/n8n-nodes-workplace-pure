@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- **Workplace Pure Trigger**: the connector list no longer coerces the connector
+  id to a number. Connector ids are UUIDs, so every entry collapsed to `NaN` and
+  the dropdown could not be used.
+
 ## 0.1.0
 
 Initial release.

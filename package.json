@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-workplace-pure",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Receive files produced by Workplace Pure jobs and act on them in n8n.",
   "license": "MIT",
   "homepage": "https://github.com/alemo/n8n-nodes-workplace-pure",

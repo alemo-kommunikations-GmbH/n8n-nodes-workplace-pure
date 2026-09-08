@@ -121,7 +121,7 @@ export class WorkplacePureTrigger implements INodeType {
 
 				return connectors.map((connector: IDataObject) => ({
 					name: String(connector.name ?? connector.id),
-					value: Number(connector.id),
+					value: String(connector.id),
 				}));
 			},
 		},
@@ -130,7 +130,7 @@ export class WorkplacePureTrigger implements INodeType {
 	webhookMethods = {
 		default: {
 			async checkExists(this: IHookFunctions): Promise<boolean> {
-				const connector = this.getNodeParameter('connector') as number;
+				const connector = this.getNodeParameter('connector') as string;
 				const webhookUrl = this.getNodeWebhookUrl('default');
 
 				const response = await api(this, 'GET', `/webhook-connectors/${connector}`);
@@ -147,7 +147,7 @@ export class WorkplacePureTrigger implements INodeType {
 			},
 
 			async create(this: IHookFunctions): Promise<boolean> {
-				const connector = this.getNodeParameter('connector') as number;
+				const connector = this.getNodeParameter('connector') as string;
 				const webhookUrl = this.getNodeWebhookUrl('default');
 
 				const response = await apiRaw(
@@ -186,7 +186,7 @@ export class WorkplacePureTrigger implements INodeType {
 					return true;
 				}
 
-				const connector = this.getNodeParameter('connector') as number;
+				const connector = this.getNodeParameter('connector') as string;
 				await api(
 					this,
 					'DELETE',
