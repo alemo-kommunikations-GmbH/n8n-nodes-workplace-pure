@@ -9,6 +9,9 @@
   error now names the reason — for example that the callback host is not allowed
   or that the connector already has the maximum of 20 registrations — instead of
   only "Bad request - please check your parameters".
+- **Workplace Pure Trigger**: the connector list offers only active connectors. A
+  deactivated connector delivers nothing, yet it was listed without any hint.
+- **Workplace Pure**: **List Connectors** returns only active connectors.
 
 ## 0.1.0
 

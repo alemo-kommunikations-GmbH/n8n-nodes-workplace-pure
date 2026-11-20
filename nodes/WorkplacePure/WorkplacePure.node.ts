@@ -73,7 +73,7 @@ export class WorkplacePure implements INodeType {
 					{
 						name: 'List Connectors',
 						value: 'listConnectors',
-						description: 'List the Workplace Pure connectors of this organisation',
+						description: 'List the active Workplace Pure connectors of this organisation',
 						action: 'List connectors',
 					},
 				],
@@ -181,7 +181,7 @@ export class WorkplacePure implements INodeType {
 					url = `${base}/users/${encodeURIComponent(this.getNodeParameter('userId', itemIndex) as string)}`;
 				} else if (operation === 'listConnectors') {
 					// limit=100 is the API maximum (default 30).
-					url = `${base}/webhook-connectors?type=n8n&limit=100`;
+					url = `${base}/webhook-connectors?type=n8n&isActive=true&limit=100`;
 				} else {
 					throw new NodeOperationError(this.getNode(), `Unknown operation "${operation}"`, {
 						itemIndex,

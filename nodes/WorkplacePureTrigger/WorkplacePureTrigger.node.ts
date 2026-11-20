@@ -123,7 +123,7 @@ export class WorkplacePureTrigger implements INodeType {
 				const connectors = (await api(
 					this,
 					'GET',
-					'/webhook-connectors?type=n8n&limit=100',
+					'/webhook-connectors?type=n8n&isActive=true&limit=100',
 				)) as unknown;
 
 				if (!Array.isArray(connectors)) {
