@@ -46,7 +46,18 @@ async function apiRaw(
 			returnFullResponse: true,
 		})) as { body: IDataObject; headers: IDataObject };
 	} catch (error) {
-		throw new NodeApiError(context.getNode(), error as JsonObject);
+		const apiError = new NodeApiError(context.getNode(), error as JsonObject);
+
+		// For a refusal n8n shows only the status text; the sentence the user can act on
+		// is `reason` (`error` holds just a code such as "invalid"). Assigned rather than
+		// passed as the `message` option: the helper already threw a NodeApiError, which
+		// the constructor returns as is, ignoring its options.
+		const reason = (apiError.context.data as IDataObject | undefined)?.reason;
+		if (typeof reason === 'string' && reason !== '') {
+			apiError.message = reason;
+		}
+
+		throw apiError;
 	}
 }
 

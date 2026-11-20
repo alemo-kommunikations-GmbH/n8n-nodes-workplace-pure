@@ -5,6 +5,10 @@
 - **Workplace Pure Trigger**: the connector list no longer coerces the connector
   id to a number. Connector ids are UUIDs, so every entry collapsed to `NaN` and
   the dropdown could not be used.
+- **Workplace Pure Trigger**: when Workplace Pure refuses the registration, the
+  error now names the reason — for example that the callback host is not allowed
+  or that the connector already has the maximum of 20 registrations — instead of
+  only "Bad request - please check your parameters".
 
 ## 0.1.0
 
