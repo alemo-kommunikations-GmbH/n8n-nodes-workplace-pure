@@ -1,3 +1,7 @@
+# n8n verifies only packages published from GitHub Actions with npm provenance, and npm
+# signs provenance only for public repositories. Authenticates through npm trusted
+# publishing (this repository + publish.yml registered on npmjs.com); NPM_TOKEN is the
+# fallback when that is not set up.
 name: Publish
 
 on:

@@ -19,38 +19,47 @@ nodes receive.
 
 ## Installation
 
-**From the n8n UI** (n8n Cloud, and self-hosted with community nodes enabled):
-follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
+**From the n8n UI**: follow the
+[installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
 and enter `n8n-nodes-workplace-pure` as the package name.
 
-**Self-hosted, from the prebuilt files**: no npm and no internet access needed.
-The package has no runtime dependencies — it is a handful of compiled `.js` files
-and two icons. Copy them into your instance's custom-extensions folder and
-restart:
+This package is not verified by n8n yet. n8n Cloud installs only verified
+packages, and since n8n 3 a self-hosted instance does too: it installs and loads
+unverified packages only with `N8N_UNVERIFIED_PACKAGES_ENABLED=true` (the default
+is `false`). If you would rather not change that setting, install from the
+prebuilt files instead.
+
+**Self-hosted, from the prebuilt files**: no npm and no internet access needed,
+and `N8N_UNVERIFIED_PACKAGES_ENABLED` does not apply — it covers packages installed
+from npm, not custom extensions. The prebuilt files are the `node/` folder of the
+connector package that you download in Workplace Pure with **Download connector
+package** on the connector's page (`workplace-pure-n8n.zip`): a handful of compiled
+`.js` files and their icons, without runtime dependencies. Copy them into your
+instance's custom-extensions folder and restart:
 
 ```bash
-# unpack the prebuilt archive into ~/.n8n/custom (Docker: the n8n data volume)
+# from the unpacked connector package, into the n8n data volume
 docker exec n8n mkdir -p /home/node/.n8n/custom/n8n-nodes-workplace-pure
-docker cp workplace-pure-node/. n8n:/home/node/.n8n/custom/n8n-nodes-workplace-pure/
+docker cp node/. n8n:/home/node/.n8n/custom/n8n-nodes-workplace-pure/
 docker restart n8n
 ```
 
-Without Docker, unpack into `~/.n8n/custom/` and restart n8n. Any folder works if
-you point `N8N_CUSTOM_EXTENSIONS` at it (separate several paths with `;`). n8n
-picks up nodes and credentials anywhere below those folders — the nesting does not
-matter — but only at startup, so the restart is required.
+Any folder works if you point `N8N_CUSTOM_EXTENSIONS` at it (separate several paths
+with `;`), for example a read-only mount that survives recreating the container.
+n8n picks up nodes and credentials anywhere below those folders — the nesting does
+not matter — but only at startup, so the restart is required.
 
 > One caveat with this route: nodes loaded from a custom folder are named
 > `CUSTOM.workplacePure…` instead of `n8n-nodes-workplace-pure.workplacePure…`.
 > Workflows built this way therefore cannot be exported to an instance that
-> installed the package from the UI, and vice versa. Prefer the UI installation
-> where it is available.
+> installed the package from the UI, and vice versa. Pick one route per instance
+> and keep it.
 
 ## Operations
 
 **Workplace Pure Trigger** starts the workflow when a job produces files. You pick
-the connector from a list; activating the workflow registers it with Workplace
-Pure and deactivating it removes the registration again, so no deliveries are left
+the connector from a list; publishing the workflow registers it with Workplace
+Pure and unpublishing it removes the registration again, so no deliveries are left
 pointing at a workflow that no longer answers.
 
 **Workplace Pure** acts on what the trigger delivered:
@@ -59,7 +68,7 @@ pointing at a workflow that no longer answers.
 |---|---|
 | Download File | Fetches one of the files a job produced |
 | Get User | Looks up the user who triggered the job |
-| List Connectors | Lists the connectors available to you |
+| List Connectors | Lists the active connectors available to you |
 
 ## Credentials
 
@@ -89,18 +98,18 @@ For a self-hosted instance, register it once:
    *Subscriptions* tab.
 
 That single step both enables the sign-in and authorises deliveries to your
-instance. Without it, activating a workflow fails with *"The callback URL host is
+instance. Without it, publishing a workflow fails with *"The callback URL host is
 not an allowed endpoint for this connector type."*
 
 ## Compatibility
 
-Tested against n8n 2.28, self-hosted. Older 1.x releases may work but are not
-tested.
+Tested against n8n 3.4.2 and 2.28, self-hosted. Older releases may work but are
+not tested.
 
 ## Usage
 
 Add **Workplace Pure Trigger**, select your credential, pick the **Connector**,
-and activate the workflow. The connector's *Subscriptions* tab then lists it.
+and publish the workflow. The connector's *Subscriptions* tab then lists it.
 
 The connector also has to be **assigned** to whoever runs the jobs — its
 *Assignments* tab, by user or by group. An unassigned connector accepts the
