@@ -70,8 +70,6 @@ async function api(
 	return (await apiRaw(context, method, path, body)).body;
 }
 
-// No `usableAsTool`: an agent cannot invoke a trigger and the type accepts only `true`.
-// eslint-disable-next-line @n8n/community-nodes/node-usable-as-tool
 export class WorkplacePureTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Workplace Pure Trigger',

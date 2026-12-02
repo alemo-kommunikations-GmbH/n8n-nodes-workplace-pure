@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "description": "Receive files produced by Workplace Pure jobs and act on them in n8n.",
   "license": "MIT",
-  "homepage": "https://github.com/alemo/n8n-nodes-workplace-pure",
+  "homepage": "https://github.com/alemo-kommunikations-GmbH/n8n-nodes-workplace-pure",
   "keywords": [
     "n8n-community-node-package",
     "workplace-pure",
@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alemo/n8n-nodes-workplace-pure.git"
+    "url": "git+https://github.com/alemo-kommunikations-GmbH/n8n-nodes-workplace-pure.git"
   },
   "scripts": {
     "build": "n8n-node build",
@@ -42,13 +42,16 @@
     ]
   },
   "devDependencies": {
-    "@n8n/node-cli": "0.42.1",
+    "@n8n/node-cli": "1.4.1",
     "eslint": "9.39.5",
     "prettier": "3.9.6",
-    "release-it": "^19.2.4",
+    "release-it": "^21.1.0",
     "typescript": "5.9.3"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/alemo-kommunikations-GmbH/n8n-nodes-workplace-pure/issues"
   }
 }

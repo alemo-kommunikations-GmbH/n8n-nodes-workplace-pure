@@ -29,6 +29,8 @@ be approved
   implement the missing parts** based on the real requirements / API docs.
 - Never output `Wordpress`-specific code unless the project is actually about
   WordPress.
+- For action and trigger node categories in a codex file or inline codex,
+  follow `.agents/nodes.md` and check the supported community categories.
 
 ## Project structure
 There are two main folders in this project:
@@ -79,6 +81,8 @@ project _may_ contain example nodes and/or credentials that need to be
 - Make sure to use **proper types whenever possible**
 - If you are updating the npm package version, make sure to **update
   CHANGELOG.md** in the root of the repository
+- Never publish or tag by hand (`n8n-node release`, `npm run release`,
+  `npm publish`): releases come from GitHub Actions, see `RELEASING.md`
 - Read `.agents/workflow.md` for more info
 
 ## Context-specific docs
