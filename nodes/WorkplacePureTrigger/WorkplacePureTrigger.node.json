@@ -1,5 +1,5 @@
 {
- "node": "n8n-nodes-workplace-pure.workplacePureTrigger",
+ "node": "@alemo/n8n-nodes-workplace-pure.workplacePureTrigger",
  "nodeVersion": "1.0",
  "codexVersion": "1.0",
  "categories": [

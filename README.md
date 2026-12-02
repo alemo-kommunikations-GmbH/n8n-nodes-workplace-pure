@@ -1,4 +1,4 @@
-# n8n-nodes-workplace-pure
+# @alemo/n8n-nodes-workplace-pure
 
 This is an n8n community node. It lets you use [Workplace Pure](https://workplacepure.com)
 in your n8n workflows.
@@ -21,7 +21,7 @@ nodes receive.
 
 **From the n8n UI**: follow the
 [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
-and enter `n8n-nodes-workplace-pure` as the package name.
+and enter `@alemo/n8n-nodes-workplace-pure` as the package name.
 
 This package is not verified by n8n yet. n8n Cloud installs only verified
 packages, and since n8n 3 a self-hosted instance does too: it installs and loads
@@ -50,7 +50,7 @@ n8n picks up nodes and credentials anywhere below those folders — the nesting 
 not matter — but only at startup, so the restart is required.
 
 > One caveat with this route: nodes loaded from a custom folder are named
-> `CUSTOM.workplacePure…` instead of `n8n-nodes-workplace-pure.workplacePure…`.
+> `CUSTOM.workplacePure…` instead of `@alemo/n8n-nodes-workplace-pure.workplacePure…`.
 > Workflows built this way therefore cannot be exported to an instance that
 > installed the package from the UI, and vice versa. Pick one route per instance
 > and keep it.

@@ -2,6 +2,13 @@
 
 ## 0.1.1
 
+- **Package**: the first version on npm, published as
+  `@alemo/n8n-nodes-workplace-pure`. Installed from the n8n UI, its nodes are
+  `@alemo/n8n-nodes-workplace-pure.workplacePure` and
+  `@alemo/n8n-nodes-workplace-pure.workplacePureTrigger`.
+- **Compatibility**: tested against n8n 3.4.2 and 2.28. n8n 3 installs packages
+  that n8n has not verified only with `N8N_UNVERIFIED_PACKAGES_ENABLED=true`; see
+  the README for the alternative.
 - **Workplace Pure Trigger**: the connector list no longer coerces the connector
   id to a number. Connector ids are UUIDs, so every entry collapsed to `NaN` and
   the dropdown could not be used.
