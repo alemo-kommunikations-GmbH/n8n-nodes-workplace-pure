@@ -1,43 +1,119 @@
-# n8n verifies only packages published from GitHub Actions with npm provenance, and npm
-# signs provenance only for public repositories. Authenticates through npm trusted
-# publishing (this repository + publish.yml registered on npmjs.com); NPM_TOKEN is the
-# fallback when that is not set up.
+# Releases every version in package.json that npm does not have yet: the push to main that
+# brings a version bump publishes it, every other push only leaves it at that.
+#
+# npm signs provenance only for public repositories, and n8n verifies only packages that
+# carry it, so nothing is released while this repository is private.
+#
+# npm authenticates this workflow through trusted publishing (repository, publish.yml and
+# the environment "npm", registered on npmjs.com). NPM_TOKEN, an environment secret, is
+# only for the first version, before the package exists to register the publisher on.
 name: Publish
 
 on:
   push:
-    tags:
-      - '*.*.*'
+    branches:
+      - main
+  # For a version that reached main while the repository was still private.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
-  publish:
-    name: Publish to npm
+  check:
+    name: Check for an unpublished version
     runs-on: ubuntu-latest
-
+    if: ${{ !github.event.repository.private }}
     permissions:
-      id-token: write
       contents: read
-
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      unpublished: ${{ steps.version.outputs.unpublished }}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          # Same pin as ci.yml: isolated-vm does not build on Node 26.
+          persist-credentials: false
+
+      - name: Compare package.json with npm
+        id: version
+        run: |
+          name=$(jq -r .name package.json)
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Only E404 means unpublished: a registry outage must not ask for a release.
+          if out=$(npm view "$name@$version" version 2>&1); then
+            echo "unpublished=false" >> "$GITHUB_OUTPUT"
+          elif grep -q E404 <<< "$out"; then
+            echo "unpublished=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "$out"
+            exit 1
+          fi
+
+  publish:
+    name: Publish to npm and release on GitHub
+    needs: check
+    if: ${{ needs.check.outputs.unpublished == 'true' }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          # Not lts/*: the n8n-node toolchain pulls in isolated-vm, whose native build
+          # fails on Node 26. Node 24 is the lowest n8n accepts.
           node-version: '24'
           cache: 'npm'
 
-      - name: Install dependencies
-        run: 'npm ci'
-
-      - name: Release
-        # `if`, not `[ -n … ] && …`: `run:` executes under `bash -e`, so with
-        # NPM_TOKEN unset the test would return 1 and abort the step.
+      # Before publishing, so a version without changelog entry stops here instead of
+      # leaving a published version without release.
+      - name: Take the release notes from CHANGELOG.md
         run: |
+          awk -v heading="## $VERSION" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error file=CHANGELOG.md::No section \"## $VERSION\" in CHANGELOG.md"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      # Lints, builds and publishes with provenance. The check repeats so that re-running
+      # a job whose release step failed does not try to publish the version again.
+      - name: Publish to npm
+        run: |
+          if out=$(npm view "$(jq -r .name package.json)@$VERSION" version 2>&1); then
+            exit 0
+          elif ! grep -q E404 <<< "$out"; then
+            echo "$out"
+            exit 1
+          fi
           if [ -n "$NPM_TOKEN" ]; then
             npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
           fi
           npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create the GitHub release
+        run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

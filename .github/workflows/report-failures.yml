@@ -1,0 +1,37 @@
+# Runs that the mirror app starts notify nobody when they fail, so a failed check, build
+# or release on main opens an issue for the required reviewers of the environment "npm".
+name: Report failures
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+      - Publish
+    types:
+      - completed
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  report:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          reviewers=$(gh api "repos/$GH_REPO/environments/npm" --jq '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[] | select(.type == "User") | .reviewer.login] | join(",")') || reviewers=''
+          printf '%s failed on main at %s: %s\n\nUntil it is fixed, a version bump on main is not published to npm.\n' \
+            "$WORKFLOW" "$SHA" "$RUN_URL" > "$RUNNER_TEMP/body.md"
+          gh issue create --title "$WORKFLOW failed on main at ${SHA:0:7}" --body-file "$RUNNER_TEMP/body.md" \
+            ${reviewers:+--assignee "$reviewers"}
