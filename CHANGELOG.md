@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- **Package**: published from GitHub Actions through npm trusted publishing. No npm
+  token can publish this package any more. The nodes are unchanged from 0.1.1.
+
 ## 0.1.1
 
 - **Package**: the first version on npm, published as

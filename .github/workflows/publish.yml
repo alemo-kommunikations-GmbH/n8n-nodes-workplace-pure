@@ -5,8 +5,8 @@
 # carry it, so nothing is released while this repository is private.
 #
 # npm authenticates this workflow through trusted publishing (repository, publish.yml and
-# the environment "npm", registered on npmjs.com). NPM_TOKEN, an environment secret, is
-# only for the first version, before the package exists to register the publisher on.
+# the environment "npm", registered on npmjs.com); the package accepts no token. That
+# needs npm 11.5.1 or later, which Node 24 ships.
 name: Publish
 
 on:
@@ -102,12 +102,7 @@ jobs:
             echo "$out"
             exit 1
           fi
-          if [ -n "$NPM_TOKEN" ]; then
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          fi
           npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create the GitHub release
         run: |
